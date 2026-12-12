@@ -8,4 +8,4 @@ PyTorch implementation of TCASNet for fine-grained urban tree, shrub, and grass 
 * gdal>=3.0
 
 # Dataset
-GF-7 image data can be accessed through this link: [https://drive.google.com/drive/folders/1koWjEjVqWDOPBBw09hZt0obSwnIKBCjU?usp=sharing]
+GF-7 image data can be accessed through this link: https://drive.google.com/drive/folders/1RLA3geTJ2uLU0uUKCeX2B8ASRcDToRvc?usp=drive_link
