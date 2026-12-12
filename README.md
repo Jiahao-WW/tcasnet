@@ -1,6 +1,8 @@
+
 # tcasnet
 PyTorch implementation of TCASNet for fine-grained urban tree, shrub, and grass classification using output-space adversarial adaptation and class-balanced self-training.
 
+<img width="1319" height="1053" alt="3" src="https://github.com/user-attachments/assets/15d21eb2-01bf-46d9-8ae1-1b4086b647f2" />
 
 # Requirements
 * python>=3.8
