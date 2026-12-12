@@ -204,7 +204,7 @@ class OutputSpaceDiscriminator(nn.Module):
         layers: list[nn.Module] = []
         for i in range(4):
             layers.append(nn.Conv2d(channels[i], channels[i + 1], kernel_size=4, stride=2, padding=1))
-            layers.append(nn.LeakyReLU(0.2, inplace=True))
+            layers.append(nn.ReLU(inplace=True))
             layers.append(nn.Dropout2d(dropout))
         self.features = nn.Sequential(*layers)
         self.classifier = nn.Conv2d(channels[-1], 1, kernel_size=4, stride=1, padding=1)
