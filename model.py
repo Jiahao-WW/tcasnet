@@ -19,19 +19,18 @@ class ResidualConvBlock(nn.Module):
     def __init__(self, channels: int):
         super().__init__()
         self.conv1 = ConvNormAct(channels, channels)
-        self.conv2 = nn.Sequential(
-            nn.Conv2d(channels, channels, 3, padding=1, bias=False),
-            nn.BatchNorm2d(channels),
-        )
-        self.activation = nn.ReLU(inplace=True)
+        self.conv2 = ConvNormAct(channels, channels)
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
-        return self.activation(x + self.conv2(self.conv1(x)))
+        return x + self.conv2(self.conv1(x))
 
 
 class Downsample(nn.Sequential):
     def __init__(self, in_channels: int, out_channels: int):
-        super().__init__(ConvNormAct(in_channels, out_channels, kernel_size=3, stride=2))
+        super().__init__(
+            nn.MaxPool2d(kernel_size=2, stride=2),
+            nn.Conv2d(in_channels, out_channels, kernel_size=1),
+        )
 
 
 def window_partition(x: torch.Tensor, window_size: int) -> torch.Tensor:
@@ -164,9 +163,9 @@ class TCASGenerator(nn.Module):
         b = base_channels
         self.num_classes, self.base_channels, self.window_size = num_classes, base_channels, window_size
         self.stem = ConvNormAct(3, b)
-        self.encoder1 = nn.Sequential(ResidualConvBlock(b), ResidualConvBlock(b))
+        self.encoder1 = ResidualConvBlock(b)
         self.down1 = Downsample(b, 2 * b)
-        self.encoder2 = nn.Sequential(ResidualConvBlock(2 * b), ResidualConvBlock(2 * b))
+        self.encoder2 = ResidualConvBlock(2 * b)
         self.down2 = Downsample(2 * b, 3 * b)
         self.encoder3 = SwinStage(3 * b, depth=2, num_heads=6, window_size=window_size)
         self.down3 = Downsample(3 * b, 4 * b)
